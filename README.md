@@ -49,9 +49,11 @@ Repository-wide:
 Technology-specific; read only matching files:
 
 - [Java 25](.github/instructions/java25.instructions.md)
+- [Maven](.github/instructions/maven.instructions.md)
 - [Spring Boot 4.x](.github/instructions/springboot4.instructions.md)
 - [Angular 21](.github/instructions/angular.instructions.md)
 - [PostgreSQL](.github/instructions/postgres.instructions.md)
+- [Flyway migrations](.github/instructions/flyway.instructions.md)
 - [GitLab](.github/instructions/gitlab.instructions.md)
 - [Docker](.github/instructions/docker.instructions.md)
 - [Kubernetes](.github/instructions/kubernetes.instructions.md)
@@ -59,3 +61,5 @@ Technology-specific; read only matching files:
 - [Cloudflare](.github/instructions/cloudflare.instructions.md)
 
 Target stack: Java 25 / Spring Boot 4.x, Angular 21, PostgreSQL, GitLab, Docker, Kubernetes, OCI backend deployment, and Cloudflare frontend delivery. OCI is assumed to mean OCI container/Kubernetes deployment unless repository configuration identifies a narrower service.
+
+For Spring enterprise applications, [Spring Boot 4.x instructions](.github/instructions/springboot4.instructions.md) include a generic modular-monolith repository pattern adapted from application/configuration, shared, infrastructure, business-module, resources, Flyway migration, and mirrored-test areas. It is an example, not a mandatory exact tree or package name.

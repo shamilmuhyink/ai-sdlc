@@ -6,6 +6,8 @@ applyTo: "**/*.{sql,java,properties,yml,yaml}"
 
 These rules apply to PostgreSQL schemas, migrations, and database access.
 
+Schema and data migrations using Flyway must follow [Flyway migration instructions](flyway.instructions.md). PostgreSQL and Flyway guidance should be applied together for SQL, locking, rollout, credentials, and recovery.
+
 - Model constraints and invariants in the database where they protect integrity across applications.
 - Use migrations; make deployment-compatible changes and document destructive/locking operations.
 - Parameterize queries and avoid dynamic SQL unless allow-listed, tested, and justified.
@@ -16,6 +18,12 @@ These rules apply to PostgreSQL schemas, migrations, and database access.
 - Configure pool size, statement timeout, lock timeout, and connection lifecycle deliberately.
 - Protect credentials, backups, and restore procedures; never put secrets or dump-sensitive data in source/logs.
 - Plan for migrations, forward-fix/rollback, maintenance windows, and production lock impact.
+
+## PostgreSQL and Flyway
+
+- Keep PostgreSQL invariant/query/index guidance consistent with migration design.
+- Use Flyway for versioned schema/data changes; do not have application startup silently mutate PostgreSQL schemas outside the repository-approved migration mechanism.
+- Coordinate migration execution, schema-history ownership, Flyway credentials, application runtime credentials, and rollback/forward-fix in deployment documentation.
 
 ## PostgreSQL production conventions
 
