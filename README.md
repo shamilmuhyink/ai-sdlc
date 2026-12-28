@@ -54,6 +54,7 @@ Java 25/Spring Boot 4.x/Maven/Flyway/PostgreSQL, Angular 21/Cloudflare, GitLab/D
 - Keep project README and project docs project-owned.
 - Structured logs/stdout-stderr are preferred; approved file rotation requires explicit retention, timezone, compression, permissions, disk/mount, failure, and test policy.
 - Traditional Spring technical-layer structure is an adaptable example; Maven layout is governed by Maven instructions.
+- Keep comprehensive, canonical requirements and architecture records in separate per-requirement subfolders, for example `docs/requirements/<requirement-id>/` and `docs/architecture/<requirement-id>/` or repository-approved equivalents; link between them and avoid duplicate facts.
 
 ## Distribution
 

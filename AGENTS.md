@@ -72,6 +72,14 @@ Read repository-wide guidance, then only applicable technology/shared instructio
 
 Update canonical project docs; create a dedicated document only if no suitable location exists. Document purpose/ownership/setup, architecture/trust/dependencies, contracts/configuration/data/migrations, build/test/release/rollback/monitoring/runbooks, security/privacy/threat exceptions, and relevant performance/capacity evidence. Keep verified repository facts separate from external organization/platform inputs.
 
+### Requirements and architecture folders
+
+- Use separate stable folders per requirement/architecture, e.g. `docs/requirements/<id>/` and `docs/architecture/<id>/` (or approved equivalents).
+- Keep each record comprehensive and canonical; link, do not duplicate, shared policies. Requirements: scope/category/users/facts/assumptions/decisions/questions, acceptance/flows/edges/non-goals, constraints/dependencies/comparison/evidence/recommendation, grade/confidence, affected components/data, security/privacy/performance/delivery, status/history.
+- Architecture: context/goals/constraints/options/tradeoffs/recommendation, boundaries/flows/deployment Mermaid diagrams, contracts/configuration/data/migrations, security/privacy/threats, reliability/observability/performance/capacity, rollout/rollback/forward-fix, owners/alternatives/residual risks/status.
+- Trace architecture to requirement IDs/acceptance criteria and link back to architecture/status. Update in place; append decision/status history and mark superseded records.
+- Create folders only for material standalone work; avoid duplicate indexes/copies. Do not copy AI-SDLC or project README content.
+
 ## Target and completion
 
 Default stack: Java 25/Spring Boot 4.x/Maven/Flyway/PostgreSQL, Angular 21/Cloudflare, GitLab/Docker/Kubernetes, OCI backend, Cloudflare frontend. Verify patch/vendor/platform support; OCI means container/Kubernetes unless configured narrower.
