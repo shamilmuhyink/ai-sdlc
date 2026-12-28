@@ -24,3 +24,6 @@ applyTo: "**/*.{yaml,yml}"
 - Use immutable digests and release metadata; do not deploy mutable `latest`.
 - Define HPA/custom metrics, quotas, capacity, and failure behavior; test pod churn/dependency outages.
 - Emit structured logs and correlation/trace IDs to the approved collector without sensitive fields.
+- Prefer pod stdout/stderr log collection; use a file sink only for a documented approved need and mount a dedicated least-privilege volume rather than the container root/filesystem.
+- Configure log disk/mount capacity, ownership/permissions, rotation/retention/cleanup, node/POD eviction impact, and central-collector behavior for file sinks.
+- Logging backend failures/disk pressure must be observable and aligned with alert/runbook policy.

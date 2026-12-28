@@ -1,44 +1,53 @@
-# AI-SDLC
+# AI-native SDLC workspace reference
 
-## Point of beginning
+This repository documents how to use and distribute an AI-native SDLC workspace. It is not a project application README and should not be copied into application workspaces as the project README.
 
-For every application/project task:
+## Portable workspace entry
 
-1. Begin with [SDLC Orchestrator](.github/agents/sdlc-orchestrator.agent.md).
-2. Requirements discovery: brainstorm, ask focused clarifying questions, resolve ambiguities, and establish acceptance criteria, edge cases, constraints, dependencies, and non-goals.
-3. Requirements documentation: record scope, acceptance criteria, edge cases, assumptions, dependencies, open decisions, affected areas, confidence/quality grade, and category (feature, bug, refactor, security, documentation, infrastructure, or incident/remediation).
-4. Architecture and implementation: use the Architect only when material design/tradeoffs exist; Developer implementation must follow clean-code, reuse, performance measurement, compatibility, and repository conventions.
-5. Review: Reviewer and Security Reviewer perform focused, independent passes as warranted.
-6. Test: Tester verifies acceptance criteria and critical, negative, boundary, authorization, failure, compatibility, performance, and recovery cases appropriate to the change.
-7. Delivery: provide changed files, exact validation evidence, documentation, release/rollback/forward-fix, ownership, monitoring, security residual risks, and known limitations.
+Copy or distribute the repository-local `.github/` configuration and [AGENTS.md](AGENTS.md) into target workspaces as appropriate. In an application repository:
 
-The repeatable entry for phase one is [requirements discovery prompt](.github/prompts/requirements-discovery.prompt.md); discovery uses [requirements-discovery skill](.github/skills/requirements-discovery/SKILL.md).
+- keep the project's own `README.md`;
+- place AI-SDLC operating guidance in `AGENTS.md`;
+- place repository-wide Copilot guidance in `.github/copilot-instructions.md`;
+- place scoped guidance under `.github/instructions/`;
+- place custom agents under `.github/agents/`;
+- place reusable skills/prompts under `.github/skills/` and `.github/prompts/`.
 
-The repository currently has workspace guidance rather than application code. Confirm application structure and patch-level framework/platform support before implementation.
+AGENTS.md is the operational entry point for agents and developers. This README explains the source workspace, usage model, and distribution choices.
 
-Do not start architecture or code until requirements discovery reaches a documented gate, or the user explicitly approves proceeding with named assumptions. The orchestrator should choose only the specialists needed and avoid rereading unrelated instructions.
+## Using the SDLC
 
-## Documentation ownership
+1. Start with [AGENTS.md](AGENTS.md).
+2. For uncertain or multi-step work, use [SDLC Orchestrator](.github/agents/sdlc-orchestrator.agent.md).
+3. Use requirements discovery to brainstorm and clarify scope.
+4. Record category, acceptance criteria, edge cases, assumptions, dependencies, readiness grade/confidence, and canonical documentation location.
+5. Obtain the requirements gate before architecture or code unless the user explicitly approves named assumptions.
+6. Route to the minimum necessary Architect, Developer, Tester, Reviewer, and/or Security Reviewer specialists.
+7. Require implementation, tests, review, documentation, and delivery evidence.
 
-Application and project work must leave durable, repository-relative documentation sufficient for another engineer or agent to understand and operate it:
+The repeatable requirements entry is [requirements-discovery prompt](.github/prompts/requirements-discovery.prompt.md) and [requirements-discovery skill](.github/skills/requirements-discovery/SKILL.md).
 
-- purpose, scope, ownership, prerequisites, and setup;
-- architecture, component boundaries, trust boundaries, and dependencies;
-- public/internal contracts, configuration, data models, migrations, and compatibility;
-- build, test, release, rollback/forward-fix, monitoring, and runbook procedures;
-- security/privacy decisions, threat assumptions, exceptions, and residual risks;
-- performance budgets/measurements and operational capacity assumptions where relevant.
+## Agent/skill/prompt model
 
-Update existing documentation with the change. Create a small dedicated document only when no existing location is appropriate. Keep generated and hand-maintained artifacts clearly identified. Link related documents rather than duplicating content. Documentation is complete only when commands/configuration are verified against repository manifests or explicitly marked as organization-owned inputs.
+- **SDLC Orchestrator** selects and sequences specialists.
+- **Architect** handles material tradeoffs and produces Mermaid architecture diagrams.
+- **Developer** implements scoped changes.
+- **Tester** designs/executes targeted validation.
+- **Reviewer** performs independent implementation/diff review.
+- **Security Reviewer** performs focused security/privacy review.
+
+Custom-agent handoffs are platform/UI capabilities. They are not guaranteed to execute autonomously unless the host runtime supports subagent/task delegation and awaits results.
+
+Keep specialist briefs compact: objective, category, grade/confidence, acceptance criteria, edges, constraints/assumptions, affected locations, applicable instructions, documentation location, required output, and validation evidence.
 
 ## Instruction index
 
 Repository-wide:
 
 - [Repository instructions](.github/copilot-instructions.md)
-- [Agent guide](AGENTS.md)
+- [Agent operating guide](AGENTS.md)
 - [Clean-code instructions](.github/instructions/clean-code.instructions.md)
-- [Production-grade cross-stack instructions](.github/instructions/production-grade.instructions.md)
+- [Production-grade instructions](.github/instructions/production-grade.instructions.md)
 - [Backend development practices](.github/instructions/backend-development.instructions.md)
 - [Frontend development practices](.github/instructions/frontend-development.instructions.md)
 - [Deployment practices](.github/instructions/deployment-practices.instructions.md)
@@ -46,7 +55,7 @@ Repository-wide:
 - [Test instructions](.github/instructions/tests.instructions.md)
 - [Documentation instructions](.github/instructions/documentation.instructions.md)
 
-Technology-specific; read only matching files:
+Technology-specific:
 
 - [Java 25](.github/instructions/java25.instructions.md)
 - [Maven](.github/instructions/maven.instructions.md)
@@ -60,6 +69,22 @@ Technology-specific; read only matching files:
 - [OCI](.github/instructions/oci.instructions.md)
 - [Cloudflare](.github/instructions/cloudflare.instructions.md)
 
-Target stack: Java 25 / Spring Boot 4.x, Angular 21, PostgreSQL, GitLab, Docker, Kubernetes, OCI backend deployment, and Cloudflare frontend delivery. OCI is assumed to mean OCI container/Kubernetes deployment unless repository configuration identifies a narrower service.
+## Target stack
 
-For Spring enterprise applications, [Spring Boot 4.x instructions](.github/instructions/springboot4.instructions.md) include a generic modular-monolith repository pattern adapted from application/configuration, shared, infrastructure, business-module, resources, Flyway migration, and mirrored-test areas. It is an example, not a mandatory exact tree or package name.
+Java 25/Spring Boot 4.x, Angular 21, PostgreSQL/Flyway, GitLab, Docker, Kubernetes, OCI backend deployment, and Cloudflare frontend delivery. Verify selected patch/vendor/framework/platform support rather than assuming major-version compatibility. OCI is container/Kubernetes-oriented unless repository configuration identifies a narrower OCI service.
+
+## Expected workspace conventions
+
+- Read only applicable instructions.
+- Prefer canonical repository documentation over duplicate documents.
+- Update project documentation from project facts; do not use this README as project content.
+- Use structured production logs and container stdout/stderr by default.
+- Configure daily file rotation only for an approved need with explicit retention, timezone, compression, permissions, disk/mount, failure, and test policy.
+- Traditional Spring technical-layer structure may be used as an adaptable example; Maven standard layout remains governed by Maven instructions.
+- Document architecture with Mermaid diagrams unless text-only architecture is explicitly requested.
+
+## Distribution/portability
+
+AGENTS.md, `.github/`, and directly related reusable assets are intended to travel as AI-SDLC configuration subject to host/runtime support. Project README and project application documentation are not portable AI-SDLC assets and should remain project-owned.
+
+Before distributing, resolve organization-specific policies, approved reporting channels, infrastructure inputs, compliance requirements, patch versions, and secret-management conventions. Do not claim certification or runtime/host capability without verification.

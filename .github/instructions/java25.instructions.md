@@ -17,7 +17,7 @@ applyTo: "**/*.{java,gradle,kts}"
 
 - Follow [Maven instructions](maven.instructions.md) for build/module and `src/main`/`src/test` layout; Java instructions must not override Maven's standard folder structure.
 - Use Maven source/resource roots and standard build output locations; do not create competing custom source roots.
-- For Spring enterprise applications, use [Spring Boot 4.x repository structure guidance](springboot4.instructions.md) for the generic modular-monolith pattern: root application/configuration, shared cross-cutting code, infrastructure/platform integrations, business modules, and mirrored tests.
+- For traditional Spring applications, use [Spring Boot 4.x repository structure guidance](springboot4.instructions.md) for the generic technical-layer pattern: root application/configuration, controller/service/repository/entity/dto/mapper/config packages, shared cross-cutting code, infrastructure/platform integrations, and mirrored tests.
 - Treat that layout as an adaptable example rather than exact mandatory names or one package for every project. Avoid empty/speculative packages.
 - Prefer one public top-level concept per source file and keep package-private implementation helpers close to their owner.
 - Use repository/framework package boundaries for Java code organization; do not substitute Maven folders for architectural boundaries.
@@ -55,6 +55,10 @@ applyTo: "**/*.{java,gradle,kts}"
 - Configure executors/thread pools/backpressure explicitly; do not rely on unbounded `commonPool` work or unbounded queues for critical I/O.
 - Use structured concurrency only with supported runtimes/libraries and explicit timeout/cancellation/resource ownership.
 - Use SLF4J/MDC or the repository-supported structured logging layer; include correlation/trace context and redact sensitive fields.
+- Use the selected logging framework's supported appenders/rolling policies; implement daily rotation in configuration rather than application or utility code.
+- Define daily archive naming/timezone, history, total-size, compression, permissions, and failure/disk-full behavior in logging configuration.
+- Prefer stdout/stderr for container/Kubernetes runtime logs; file appenders require an approved mount/policy and are not a substitute for central collection.
+- Ensure logger configuration is stable across packaged, test, and runtime environments and does not expose sensitive values in MDC, placeholders, or exception formatting.
 - Log stable operation/error codes and outcome; do not log secrets or full payloads.
 - Enforce format/static analysis/nullness conventions selected by the repository.
 - Measure allocation, GC, startup, request latency, and pool saturation for critical paths.

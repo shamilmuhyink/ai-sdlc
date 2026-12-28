@@ -20,8 +20,8 @@ When schema/data changes are managed with Flyway, apply [Flyway migration instru
 ## Spring repository structure
 
 - Follow [Maven instructions](maven.instructions.md) for Maven module layout and `src/main`/`src/test` source/resource locations.
-- Java package architecture is independent of Maven folders: for enterprise applications, prefer a feature/module-oriented modular-monolith layout when repository requirements support it.
-- Use the following generic layout as an example, not as a mandatory package or module name:
+- Java package architecture is independent of Maven folders: for a traditional Spring application, prefer a technical-layer layout organized under the base package unless the repository is explicitly using feature/domain/module boundaries.
+- Use the following generic layout as an adaptable example, not as a mandatory exact tree or package name:
 
   ```text
   <root>/
@@ -29,50 +29,48 @@ When schema/data changes are managed with Flyway, apply [Flyway migration instru
     Dockerfile
     src/main/java/<base-package>/
       <Application>.java
+      controller/
+      service/
+        impl/
+      repository/
+      entity/
+      dto/
+        request/
+        response/
+      mapper/
       config/
       shared/
         exception/
         response/
         validation/
         util/
+      exception/
       infrastructure/
         persistence/
         messaging/
         cache/
         external/
-      modules/
-        <module-a>/
-          api/
-          application/
-          domain/
-          infrastructure/
-        <module-b>/
-          api/
-          application/
-          domain/
-          infrastructure/
     src/main/resources/
       application.yml
       application-{environment}.yml
       db/migration/
     src/test/java/<base-package>/
-      modules/
-        <module-a>/
-      architecture/
+      controller/
+      service/
+      repository/
   ```
 
-- Adapt root names, base package, module names, layer names, and depth to the project. Preserve the principle: application composition/configuration at the top level, reusable cross-cutting code in `shared`, platform integrations in `infrastructure`, and business capabilities in `modules`.
-- Prefer no module package that combines unrelated domains or expands into a generic `common`, `util`, or `data` dumping ground. Put truly shared code in a small documented `shared` area and enforce ownership.
-- Use `api`, `application`, `domain`, and `infrastructure` subareas where they clarify ownership; they may be omitted or combined when a smaller module is simpler, provided dependency direction and responsibility remain clear.
-- Do not require every module to mirror every layer if it has no transport/persistence/complex use-case boundary.
-- If the repository is a modular monolith, modules should communicate through application ports/events/contracts rather than reaching directly into another module's domain or persistence package unless an explicit in-process/shared-contract design is documented.
-- If the repository is multi-module Maven rather than one Maven module, keep Maven module boundaries aligned with runtime/ownership boundaries and duplicate this package pattern only where it clarifies independent build/release units.
-- Do not introduce nested technical package roots solely for the example: package shape must reflect the chosen bounded/module architecture and existing repository conventions.
-- The shown layout is an enterprise example; do not create empty placeholder packages, unused modules, or speculative abstraction to make the tree resemble the example.
-- Apply the repository's chosen package structure consistently: do not mix feature-oriented and arbitrary technical roots within one application unless an existing shared/platform module is documented.
-- Place only the composition/application entry point at the module root or a documented `Application` package; avoid placing reusable business types beside the entry point.
-- Controllers/resource handlers belong in a transport/web adapter package and must remain thin.
-- Application use-case/service code belongs outside web/persistence adapters and depends on explicit ports/contracts.
+- Adapt root names, base package, layer names, and depth to the project. The example is a traditional Spring single-module package layout; do not create empty/speculative packages or files to resemble it.
+- Prefer packages for `controller`, `service`, `repository`, `entity`, `dto`, `mapper`, `config`, `shared`, and `exception` when those responsibilities exist and improve discovery.
+- Keep `service.impl` only when an implementation interface contract provides a real compatibility/testability/ownership need; otherwise put use-case implementations directly in `service` or repository-selected package.
+- Keep controllers thin and place orchestration/business use cases in services; repository interfaces/adapters may remain in `repository` or persistence-specific subpackages.
+- Keep DTO/request/response types transport-facing; do not expose entities or persistence representations directly.
+- Keep mappers explicit and independently understandable; do not centralize unrelated mappings in generic utility packages.
+- Put configuration in `config`; reusable cross-cutting concerns in `shared` or an explicitly documented shared package, not in broad `util`, `common`, or `data` dumping grounds.
+- Put platform integrations (persistence, messaging, cache, external clients) in documented subpackages under `infrastructure` or repository-selected persistence/adapters packages.
+- Do not mix this traditional layout with a modular-monolith or feature-module layout unless the repository has a documented migration/ownership reason.
+- If the repository is multi-module Maven, Maven modules should represent independent build/release/runtime boundaries; package layout inside each module may remain traditional, but do not add Maven modules solely to mirror technical folders.
+- Architecture tests may enforce dependency boundaries where the traditional layout is prone to cycles or bypassed service/repository contracts.
 - Persistence entities, mappers, repositories, and Spring Data declarations belong in persistence/adapters, not in domain/application public contracts.
 - Request/response/problem DTOs belong to the transport adapter or a documented API contract package; do not reuse persistence entities or expose JPA state.
 - Configuration properties and framework wiring belong in configuration/composition packages and must not become a hidden dependency for business code.
@@ -102,6 +100,13 @@ When schema/data changes are managed with Flyway, apply [Flyway migration instru
 ## Spring production conventions
 
 - Keep controllers/resource handlers transport-focused; validate in ingress and delegate use cases to application services.
+- Use Spring Boot's supported logging backend/configuration (commonly Logback/SLF4J) and structured JSON when repository policy requires centralized machine-readable ingestion.
+- Configure daily time-based file rotation, archive pattern/timezone, max history, total-size cap, compression, and permissions in environment-specific logging configuration; do not implement ad hoc file rotation in business code.
+- Prefer stdout/stderr in Kubernetes/OCI and approved cluster collection; configure file sinks only for documented local/air-gapped/audit needs.
+- Use MDC/correlation/trace propagation for request/job/dependency context and keep sensitive fields out of MDC/message/template arguments.
+- Provide logging startup validation and graceful handling of unwritable/disk-full sinks according to service policy; do not silently lose required security/audit events.
+- Keep security/audit event logging centrally routed/owned and independent of best-effort application file sink behavior.
+- Test logging configuration in packaged/container startup and verify daily rollover/retention without relying only on unit tests.
 - Define explicit request/response/error DTOs and OpenAPI/API contracts; use RFC/problem-style or repository-standard errors consistently.
 - Centralize exception/problem mapping, security failures, tracing/correlation, and audit/security-event emission.
 - Use typed configuration properties with startup validation; never bind secrets into logs or public metadata.

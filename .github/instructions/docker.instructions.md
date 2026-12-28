@@ -22,4 +22,7 @@ applyTo: "**/{Dockerfile,Dockerfile.*,*.dockerfile}"
 - Do not copy credentials, `.env`, keys, build secrets, source-control metadata, or cache contents into final stages.
 - Use multi-platform/build provenance settings only if the release process requires and supports them.
 - Keep logs on stdout/stderr and do not build telemetry or secrets into the image.
+- If a file-based daily rotating logger is required, provision a dedicated least-privilege mounted path/volume, ownership/permissions, and log/disk quota; do not write application logs to an ephemeral container layer.
+- Do not bake rotation/archive policy or environment-specific paths into the image unless they are defaults overridden through configuration.
+- Container health/monitoring must account for logging sink failure/disk pressure where file sinks are operationally required.
 - Scan and sign/attest artifacts using approved organization tooling; retain immutable release evidence.
