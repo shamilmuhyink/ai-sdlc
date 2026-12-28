@@ -35,6 +35,10 @@ For each request:
    - ask focused questions for unresolved ambiguity, not yes/no questions when a concrete option/constraint is needed;
    - establish acceptance criteria, positive and negative flows, edge cases, non-goals, constraints, dependencies, users/roles, data/security/privacy needs, scale/performance expectations, compatibility, and delivery constraints;
    - distinguish facts, assumptions, questions, and decisions.
+   - compare relevant competitors, analogous products/features, internal prior implementations, or approved examples against requirement-derived criteria;
+   - use repository evidence and user-provided/organization-approved sources; do not invent current competitor behavior or copy proprietary implementations/assets;
+   - cite source/location/date for external or time-sensitive claims and identify unknowns requiring verification;
+   - present a short comparison matrix and recommended option/rationale/tradeoffs/rejected alternatives.
 2. Requirements gate:
    - document or present the understood requirement and proposed quality grade;
    - categorize as feature, bug, refactor, security, documentation, infrastructure, or incident/remediation;

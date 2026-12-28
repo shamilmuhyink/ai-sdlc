@@ -47,6 +47,8 @@ Establish:
 - scale/performance/reliability expectations;
 - delivery, rollback, ownership, and monitoring constraints.
 
+Compare relevant competitors, analogous products/features, internal prior implementations, or approved examples. Use repository evidence and user-provided/organization-approved sources; do not invent current competitor behavior or copy proprietary implementations/assets. Compare objective criteria derived from the requirement and cite source/location/date for external or time-sensitive claims. Provide a short comparison matrix and recommend an option with rationale, tradeoffs, rejected alternatives, and unknowns requiring verification.
+
 Do not proceed to architecture or implementation with unresolved core ambiguity unless the user explicitly approves named assumptions.
 
 ### 2. Requirements record and gate
@@ -58,6 +60,7 @@ Produce or update the canonical requirements/project record with:
 - edge cases and non-goals;
 - assumptions, decisions, and open questions;
 - dependencies and affected components;
+- compared options, sources/evidence, recommendation/rationale/tradeoffs/rejected alternatives, and unknowns;
 - readiness grade/confidence;
 - documentation locations.
 

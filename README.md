@@ -21,9 +21,11 @@ AGENTS.md is the operational entry point for agents and developers. This README 
 2. For uncertain or multi-step work, use [SDLC Orchestrator](.github/agents/sdlc-orchestrator.agent.md).
 3. Use requirements discovery to brainstorm and clarify scope.
 4. Record category, acceptance criteria, edge cases, assumptions, dependencies, readiness grade/confidence, and canonical documentation location.
-5. Obtain the requirements gate before architecture or code unless the user explicitly approves named assumptions.
-6. Route to the minimum necessary Architect, Developer, Tester, Reviewer, and/or Security Reviewer specialists.
-7. Require implementation, tests, review, documentation, and delivery evidence.
+5. Compare relevant competitors/analogous implementations against requirement-derived criteria using repository evidence and approved sources; distinguish facts from assumptions and cite time-sensitive claims.
+6. Recommend an option with rationale, tradeoffs, rejected alternatives, and unknowns requiring verification.
+7. Obtain the requirements gate before architecture or code unless the user explicitly approves named assumptions.
+8. Route to the minimum necessary Architect, Developer, Tester, Reviewer, and/or Security Reviewer specialists.
+9. Require implementation, tests, review, documentation, and delivery evidence.
 
 The repeatable requirements entry is [requirements-discovery prompt](.github/prompts/requirements-discovery.prompt.md) and [requirements-discovery skill](.github/skills/requirements-discovery/SKILL.md).
 
