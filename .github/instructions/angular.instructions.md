@@ -6,6 +6,16 @@ applyTo: "**/*.{ts,tsx,js,jsx,html,css,scss,json}"
 
 These rules apply to Angular 21 code and frontend configuration.
 
+## Style reference and design-system gate
+
+- Before UI implementation, ask for style references if not already supplied: screenshots, URLs, design files, brand guidelines, component libraries, existing pages/screens, or written visual guidance.
+- Stop for the style-reference decision when visual consistency or brand/product appearance is material; proceed without a reference only with explicit user approval for an inferred/proposed system.
+- When references exist, create/update a repository design system before feature implementation: foundations/tokens, typography, color/semantic roles, spacing/radius/elevation, grid/breakpoints, icons/imagery, components/primitives, interaction states, motion, accessibility, responsive rules, and Angular implementation mapping.
+- Ensure all feature components use the approved design system, reusable primitives, and tokens; reject duplicated one-off styling except for documented approved exceptions.
+- Distinguish evidenced reference details from inferred proposals and do not claim exact inaccessible values or copy proprietary assets/code.
+- Validate representative screens/components against the reference/design system across breakpoints and critical states.
+- Include keyboard/focus/accessibility and loading/empty/error/disabled/unauthorized states in design-system coverage.
+
 ## Architecture
 
 - Prefer standalone components and clear feature boundaries.

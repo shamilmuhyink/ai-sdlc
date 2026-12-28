@@ -4,6 +4,19 @@ applyTo: "**/*.{ts,tsx,js,jsx,html,css,scss,json}"
 
 # Frontend development practices
 
+## Style reference and design-system gate
+
+- Before developing frontend UI, ask the user whether a style reference exists and request it when available: screenshots, URLs, design files, brand guidelines, component libraries, existing application pages, or written style guidance.
+- Do not proceed to visual implementation while style-reference availability is unresolved when the request depends on visual/brand/product consistency. Stop and ask for the reference or explicit approval to proceed without one.
+- When references are provided, analyze and document: visual principles, color/semantic tokens, typography, spacing/radius/elevation, iconography, grid/breakpoints, interaction states, motion, imagery, accessibility, and responsive behavior.
+- Generate or update a repository design system before feature screens/components: canonical foundations/tokens, components/primitives, patterns/states, usage/do-not-use guidance, accessibility behavior, responsive rules, and implementation mapping to Angular.
+- Separate observations from creative inference; do not claim exact values or proprietary details that are not evidenced by the reference.
+- If no reference is provided and the user approves an inferred system, clearly label it as a proposed/initial design system and obtain approval before broad feature implementation.
+- For reference-provided work, application UI must follow the approved design system consistently; one-off screen-specific styling is prohibited unless documented as an exception.
+- Create reusable Angular primitives/components for repeated patterns and map design-system tokens/components to the implementation.
+- Validate design-system adoption with visual/component review, responsive/accessibility checks, and a reference/design-token audit.
+- Do not copy proprietary artwork/assets/components or bypass licensing. Preserve source attribution and approved usage rights.
+
 ## Structure
 
 - Prefer standalone, focused Angular features/components and stable reusable primitives.

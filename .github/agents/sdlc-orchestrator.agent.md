@@ -49,6 +49,7 @@ For each request:
    - record canonical documentation locations and affected stack areas.
 4. Specialist orchestration:
    - use the smallest sequence needed: architecture for material design/tradeoffs, Developer for implementation, Tester for validation, Reviewer and Security Reviewer for focused independent review.
+   - for frontend work, enter the style/design-system gate before implementation: ask for style references and, when provided, require a design-system-derived component implementation plan; do not proceed with visual implementation while the reference decision is unresolved for a visually sensitive request.
 5. Handoff compact briefs containing objective, acceptance criteria, constraints, relevant locations, and required output. Do not resend repository-wide instructions or full conversation history.
 6. Integrate specialist results, resolve dependencies, and request focused follow-up only for missing evidence.
 7. Delivery gate:
