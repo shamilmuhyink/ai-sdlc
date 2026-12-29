@@ -1,87 +1,81 @@
 # Agent operating guide
 
-Portable entry point for application workspaces using this AI-native SDLC configuration. Project `README.md` is project-owned and must not be replaced or copied from this repository.
+Portable entry point for application workspaces. Project `README.md` is project-owned and must not be copied/replaced.
 
 ## Start
 
 1. Read repository-wide `.github/copilot-instructions.md`.
 2. Discover structure, manifests, conventions, source/tests, and validation commands.
-3. Read only directly applicable `.github/instructions/` files.
-4. For uncertain/multi-step work, use SDLC Orchestrator.
-5. Complete requirements discovery and the requirements gate before architecture/code.
-6. Use the minimum specialist sequence; return evidence rather than claims.
+3. Read only applicable `.github/instructions/`.
+4. Use SDLC Orchestrator for uncertain/multi-step work.
+5. Complete requirements discovery/gate before architecture/code.
+6. Use minimum specialists and return evidence.
 
-Do not read unrelated instructions, agents, skills, or the project README as SDLC guidance.
+Do not read unrelated instructions, agents, skills, or project README as SDLC guidance.
 
 ## Workflow
 
-### 1. Requirements discovery
+### 1. Requirements
 
-Brainstorm; ask focused questions; separate facts, assumptions, decisions, questions, and constraints. Establish outcome/non-goals, users/roles, acceptance criteria, positive/negative flows, edges, dependencies, compatibility/migrations, security/privacy, scale/performance/reliability, delivery/rollback/ownership/monitoring.
+Brainstorm; ask focused questions; separate facts/assumptions/decisions/questions. Establish outcome/non-goals, roles, acceptance, positive/negative flows, edges, constraints/dependencies, compatibility/migrations, security/privacy, scale/performance/reliability, and delivery/rollback/ownership/monitoring.
 
-Compare relevant competitors, analogous implementations, prior internal work, or approved examples using repository evidence and approved sources. Derive comparison criteria from the requirement, cite source/location/date for time-sensitive claims, and present a short matrix plus recommendation, tradeoffs, rejected alternatives, unknowns, and verification needs.
+Compare relevant competitors, analogous implementations, prior internal work, or approved examples using repository evidence/approved sources. Present short matrix, recommendation/rationale, tradeoffs, rejected alternatives, unknowns, and verification needs. Cite time-sensitive claims.
 
-Do not proceed with unresolved core ambiguity unless the user approves named assumptions.
+Stop unresolved core ambiguity unless the user approves named assumptions.
 
-### 2. Requirements record and gate
+### 2. Requirements gate
 
-Record category, summary, acceptance criteria, edges/non-goals, assumptions/open decisions, dependencies/affected areas, comparison/evidence/recommendation, readiness grade/confidence, and canonical documentation location.
+Record category, summary, acceptance, edges/non-goals, assumptions/open decisions, dependencies/affected areas, comparison/evidence/recommendation, grade/confidence, and canonical docs.
 
 Categories: feature, bug, refactor, security, documentation, infrastructure, incident/remediation.
 
-Grades: A sufficient; B minor accepted assumptions; C material unknowns; D conflicting/missing core requirements. Stop at C/D unless the user approves proceeding.
+Grades: A sufficient; B minor accepted assumptions; C material unknowns; D conflicting/missing core requirements. Stop C/D unless approved.
 
 ### 3. Architecture
 
-Use Architect for material tradeoffs. Output repository-compatible options, recommendation/consequences, boundaries/contracts, data/security/operations implications, affected files, and Mermaid architecture diagram unless text-only is requested.
+Use Architect for material tradeoffs. Output options/recommendation/consequences, boundaries/contracts, data/security/operations implications, affected files, and Mermaid diagram unless text-only requested.
 
 ### 4. Implementation
 
-Use Developer for scoped changes. Apply clean, cohesive, strongly typed code; stable reuse; explicit boundaries/contracts; compatibility/security invariants; measured optimization; focused tests; and directly affected documentation.
+Use Developer for scoped changes. Apply clean typed code, stable reuse, explicit contracts/boundaries, compatibility/security invariants, measured optimization, focused tests, and directly affected docs.
 
-Frontend UI additionally requires the style-reference gate. Ask for screenshots, URLs, design files, brand guidance, component libraries, or existing screens. With references, derive/update a repository design system before feature UI. Without references, ask or obtain explicit approval for an inferred/proposed system. Keep implementation aligned to the approved system.
+Frontend gate: ask for screenshots, URLs, design files, brand guidance, component libraries, or existing screens. Treat references as evidence/inspiration, not pixel-perfect specs. Derive realistic reusable tokens/components from font/layout/spacing/color/states/responsive behavior. Exclude browser/device/mockup/external framing. Account for real content/localization, loading/error/empty/disabled/unauthorized states, accessibility, responsive reflow. Do not copy proprietary assets/code or claim exact inaccessible values. With references, derive/update design system before UI; without references, ask or approve an inferred system. Mobile-first; verify mobile/tablet/desktop/large.
 
-### 5. Review and test
+### 5. Review/test
 
-Use Reviewer for actionable correctness/regression/maintainability/compatibility/performance findings. Use Security Reviewer for authorization/resource ownership, input/output, secrets, sensitive data, supply chain, abuse/resource exhaustion, logging, recovery, trust boundaries, and deployment risks.
+Reviewer: correctness/regression/maintainability/compatibility/performance. Security Reviewer: authorization/resource ownership, input/output, secrets/data, supply chain, abuse/resource exhaustion, logging/recovery, trust boundaries/deployment.
 
-Use Tester to derive coverage from acceptance criteria/edges and run targeted and broader relevant checks. Cover positive/negative/boundary flows and applicable authorization, failure/retry/timeout/cancellation/duplicate, migration/data, compatibility, performance/recovery cases. Never claim unrun checks passed.
+Tester: derive coverage from acceptance/edges; cover positive/negative/boundary, authorization, failure/retry/timeout/cancellation/duplicate, migration/data, compatibility, performance/recovery. Never claim unrun checks.
 
 ### 6. Delivery
 
-Complete only when implementation, directly affected tests/documentation, warranted review, and appropriate broader checks are finished or failures are explicit. Report changed files, exact commands/outcomes, release/rollback/forward-fix, owner/monitoring, residual risks, assumptions, and limitations.
+Complete implementation, directly affected tests/docs, warranted reviews, and appropriate broader checks or explicit failures. Report changed files, exact commands/outcomes, release/rollback/forward-fix, owner/monitoring, residual risks, assumptions, limitations.
 
 ## Routing
 
-- SDLC Orchestrator: gate work, select minimum specialists, sequence handoffs, integrate evidence.
-- Architect: tradeoffs and Mermaid architecture.
-- Developer: scoped implementation/tests.
-- Tester: test design/execution/failure diagnosis.
-- Reviewer: independent code review.
-- Security Reviewer: independent security/privacy review.
+- Orchestrator: gate/select/sequence/integrate.
+- Architect: tradeoffs/Mermaid.
+- Developer: implementation/tests.
+- Tester: test design/execution.
+- Reviewer: independent review.
+- Security Reviewer: independent security/privacy.
 
-Default: requirements gate -> Developer -> Tester -> Reviewer; material design -> Architect -> Developer -> Tester -> Reviewer; security-sensitive -> Architect/Developer -> Security Reviewer -> Developer follow-up -> Tester -> Reviewer.
+Default: gate -> Developer -> Tester -> Reviewer; material design -> Architect -> Developer -> Tester -> Reviewer; security-sensitive -> Architect/Developer -> Security Reviewer -> Developer follow-up -> Tester -> Reviewer.
 
-Give specialists a compact brief: objective, category/grade, acceptance/edges, constraints/assumptions, affected locations, applicable instructions, canonical docs, required output, validation, and blockers. Do not resend repository-wide guidance or full history. Parallelize only isolated independent work.
+Brief: objective, category/grade, acceptance/edges, constraints/assumptions, affected locations, applicable instructions/docs, required output, validation, blockers.
 
-Custom-agent handoffs are platform capabilities, not proof of autonomous subagent execution.
+## Documentation
 
-## Repository/documentation
+Update canonical project docs. Create dedicated document only if no suitable location exists. Requirements/architecture use separate stable folders e.g. `docs/requirements/<id>/`, `docs/architecture/<id>/`.
 
-Read repository-wide guidance, then only applicable technology/shared instructions. Resolve overlap by repository-wide -> technology-specific -> most specific applicable rule.
+Requirements: scope/category/users/facts/assumptions/decisions/questions, acceptance/flows/edges/non-goals, constraints/dependencies/comparison/evidence/recommendation, grade/confidence, affected data/components, security/privacy/performance/delivery, status/history.
 
-Update canonical project docs; create a dedicated document only if no suitable location exists. Document purpose/ownership/setup, architecture/trust/dependencies, contracts/configuration/data/migrations, build/test/release/rollback/monitoring/runbooks, security/privacy/threat exceptions, and relevant performance/capacity evidence. Keep verified repository facts separate from external organization/platform inputs.
+Architecture: context/goals/constraints/options/tradeoffs/recommendation, boundaries/flows/deployment Mermaid, contracts/config/data/migrations, security/privacy/threats, reliability/observability/performance/capacity, rollout/rollback/forward-fix, owners/alternatives/residual risks/status.
 
-### Requirements and architecture folders
+Trace architecture to requirement IDs/acceptance; link back. Update in place; append status/history. Do not copy AI-SDLC/project README.
 
-- Use separate stable folders per requirement/architecture, e.g. `docs/requirements/<id>/` and `docs/architecture/<id>/` (or approved equivalents).
-- Keep each record comprehensive and canonical; link, do not duplicate, shared policies. Requirements: scope/category/users/facts/assumptions/decisions/questions, acceptance/flows/edges/non-goals, constraints/dependencies/comparison/evidence/recommendation, grade/confidence, affected components/data, security/privacy/performance/delivery, status/history.
-- Architecture: context/goals/constraints/options/tradeoffs/recommendation, boundaries/flows/deployment Mermaid diagrams, contracts/configuration/data/migrations, security/privacy/threats, reliability/observability/performance/capacity, rollout/rollback/forward-fix, owners/alternatives/residual risks/status.
-- Trace architecture to requirement IDs/acceptance criteria and link back to architecture/status. Update in place; append decision/status history and mark superseded records.
-- Create folders only for material standalone work; avoid duplicate indexes/copies. Do not copy AI-SDLC or project README content.
+## Target/completion
 
-## Target and completion
+Stack: Java 25/Spring Boot 4.x/Maven/Flyway/PostgreSQL, Angular 21/Cloudflare, GitLab/Docker/Kubernetes, OCI backend. Verify patch/vendor/platform support; OCI means container/Kubernetes unless configured narrower.
 
-Default stack: Java 25/Spring Boot 4.x/Maven/Flyway/PostgreSQL, Angular 21/Cloudflare, GitLab/Docker/Kubernetes, OCI backend, Cloudflare frontend. Verify patch/vendor/platform support; OCI means container/Kubernetes unless configured narrower.
-
-Do not invent stack/dependencies/build systems, weaken security, commit secrets, or claim unrun checks. Preserve existing behavior unless explicitly changed.
+Do not invent stack/dependencies/build systems, weaken security, commit secrets, or claim unrun checks. Preserve behavior unless explicitly changed.
