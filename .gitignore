@@ -5,6 +5,7 @@ Thumbs.db
 # Workspace application directories
 backend/
 frontend/
+docs/
 .vscode/
 
 # IDE/editor
